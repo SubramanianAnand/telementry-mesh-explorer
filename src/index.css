@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #0B0E14;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #EDF0F5;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #232C3D transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #232C3D; border-radius: 4px; }
+
+/* React Flow theme overrides */
+.react-flow {
+  background: #0B0E14;
+  background-image:
+    linear-gradient(rgba(79, 209, 197, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 209, 197, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.react-flow__attribution { display: none; }
+.react-flow__controls {
+  background: #121826;
+  border: 1px solid #232C3D;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+.react-flow__controls-button {
+  background: #121826 !important;
+  color: #4FD1C5 !important; /* Icon color */
+  border-bottom: 1px solid #232C3D !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #1A2233 !important;
+  color: #67E8F9 !important;
+}
+
+.react-flow__controls-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.react-flow__controls-button svg path {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* Signature element: telemetry pulses traveling along the pipeline edges */
+.react-flow__edge-path {
+  stroke: #2E3A52;
+  stroke-width: 2;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #4FD1C5;
+}
+.react-flow__edge.active .react-flow__edge-path {
+  stroke: #4FD1C5;
+}
+
+.telemetry-pulse {
+  fill: #4FD1C5;
+  filter: drop-shadow(0 0 4px rgba(79, 209, 197, 0.9));
+  offset-rotate: 0deg;
+}
+
+@keyframes dashflow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.react-flow__edge.active .react-flow__edge-path {
+  stroke-dasharray: 5 4;
+  animation: dashflow 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge.active .react-flow__edge-path { animation: none; }
+}
